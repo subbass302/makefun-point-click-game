@@ -1,0 +1,139 @@
+/* Salt & Signal — page styling. The game itself is painted on the canvas;
+   this sheet only frames the stage and the title, help and win screens. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #08121e;
+  color: #e8f1f8;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 100vw);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #08121e;
+}
+
+.screen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: 28px 48px;
+  background: rgba(6, 16, 28, 0.88);
+  overflow-y: auto;
+}
+
+.screen.visible {
+  display: block;
+}
+
+body.shot-mode .screen {
+  display: none !important;
+}
+
+.screen h1 {
+  margin: 6px 0 4px;
+  font-size: 44px;
+  letter-spacing: 3px;
+  color: #ffd98a;
+}
+
+.screen h2 {
+  margin: 6px 0 10px;
+  font-size: 28px;
+  color: #ffd98a;
+}
+
+.tagline {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #9fd8ff;
+}
+
+.brief {
+  max-width: 880px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #d7e6f2;
+}
+
+.howto {
+  max-width: 920px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d7e6f2;
+  padding-left: 20px;
+}
+
+.howto li {
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: 1.5px solid #2a4a63;
+  background: #1b3349;
+  color: #e8f1f8;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #7a5410;
+  border-color: #ffd98a;
+  color: #fff7e0;
+}
+
+button:hover {
+  filter: brightness(1.18);
+}
+
+.keys {
+  font-size: 12.5px;
+  color: #9db4c6;
+  max-width: 920px;
+  line-height: 1.5;
+}
+
+.best {
+  font-size: 13px;
+  color: #ffd98a;
+  min-height: 18px;
+}
+
+@media (max-width: 700px) {
+  .screen {
+    padding: 16px 18px;
+  }
+  .screen h1 {
+    font-size: 30px;
+  }
+  .brief,
+  .howto {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salt &amp; Signal — The Sunken Signal Station</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 28 L16 6 L19 28 Z' fill='%23f2b63c'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%23ffd98a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="480"></canvas>
+
+  <section id="screen-start" class="screen">
+    <h1>SALT &amp; SIGNAL</h1>
+    <p class="tagline">The sunken signal station. One keeper, one dark lamp, one ship.</p>
+    <p class="brief">A storm night at a sinking signal station. The tide has flooded the
+    lower level, the signal lamp is dark, and the freighter <b>MV Kestrel</b> is making for
+    the reef channel before dawn. Gather your tools, restore power, read the lit morse
+    chart for the lamp-door code, fit the spare bulb, aim the lamp — and flash the signal
+    that turns her clear of the reef. Harbor Mara is listening on the radio. Biscuit the
+    cat is supervising.</p>
+    <div class="row">
+      <button id="btn-start" class="primary">Take the watch</button>
+      <button id="btn-howto">How to play</button>
+    </div>
+    <p class="keys">Click a hotspot to walk over and use it · click an inventory item, then its target · right-click an item to examine it · H hint · 1–6 select item · arrows walk, Enter uses the nearest hotspot</p>
+    <p id="best-score" class="best"></p>
+  </section>
+
+  <section id="screen-howto" class="screen">
+    <h2>How to play</h2>
+    <ul class="howto">
+      <li><b>Point and click:</b> click anything that sparkles gold — the keeper walks over at once and acts. The label by your cursor always names the verb and the target, so you know what will answer back.</li>
+      <li><b>Use items:</b> click an inventory item to hold it, then click its target. The wrench opens what is bolted; the fuse feeds the generator; the bulb belongs in the lamp. Wrong pairings get a specific answer, never silence.</li>
+      <li><b>The chain:</b> lantern and wrench from the hut → fuse out of the bolted box → generator started → morse chart lit → day signal 3-1-4 → lamp-room keypad → spare bulb fitted → crank aims at the channel → signal lever flashes the Kestrel clear.</li>
+      <li><b>People remember:</b> Mara on the harbor radio and Biscuit the cat both notice what you have done. Talk to them again after each breakthrough.</li>
+      <li><b>Hints:</b> the Hint button gives a nudge, then a direction, then the plain steps — each tier costs score. The objectives panel on the right always shows the next job.</li>
+      <li><b>Score:</b> examining the station earns points; time, hints and wrong uses cost them. The Kestrel's ETA is pressure, not a death clock — she will hold off the reef, so explore. There is no way to get stuck: nothing can be lost or spent.</li>
+    </ul>
+    <p class="keys">Controls: mouse or touch to click · right-click an item to examine it · H hint · R restart · 1–6 select item · ←/→ walk · Enter uses the nearest hotspot · Esc closes the keypad</p>
+    <button id="btn-back" class="primary">Back to the storm</button>
+  </section>
+
+  <section id="screen-win" class="screen">
+    <h2>Signal sent — Kestrel turning</h2>
+    <p class="brief">Three flashes, a pause, three flashes. Far out in the grey dawn the
+    Kestrel swings wide of the reef and finds the channel. The lamp burns steady, the
+    generator hums, and the tide — for once — is going out.</p>
+    <p id="win-stats" class="brief"></p>
+    <div class="row">
+      <button id="btn-again" class="primary">Take the watch again</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
